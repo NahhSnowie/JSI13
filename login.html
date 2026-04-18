@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      href="./img/logo/24062025163855logoxoaphong-297d.png"
+      type="image/png"
+    />
+    <title>Login</title>
+
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css?family=Montserrat:900|Sedgwick+Ave|Ubuntu:700"
+      rel="stylesheet"
+    />
+
+    <!-- Bootstrap CSS -->
+    <link
+      rel="stylesheet"
+      href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css"
+      integrity="sha384-MCw98/SFnGE8fJT3GXwEOngsV7Zt27NXFoaoApmYm81iuXoPkFOJwJ8ERdknLPMO"
+      crossorigin="anonymous"
+    />
+
+    <!-- Icon -->
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <!-- initial scripts needed to run bootstrap  -->
+    <script
+      src="https://code.jquery.com/jquery-3.3.1.slim.min.js"
+      integrity="sha384-q8i/X+965DzO0rT7abK41JStQIAqVgRVzpbzo5smXKp4YfRvH+8abtTE1Pi6jizo"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.3/umd/popper.min.js"
+      integrity="sha384-ZMP7rVo3mIykV+2+9J3UJ46jBk0WLaUAdn689aCwoqbBJiSnjAK/l8WvCWPIPm49"
+      crossorigin="anonymous"
+    ></script>
+    <script
+      src="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/js/bootstrap.min.js"
+      integrity="sha384-ChfqqxuZUCnJSK3+MXmPNIyE6ZbWh2IMqE241rYiqJxyMiZ6OW/JmZQ5stwEULTy"
+      crossorigin="anonymous"
+    ></script>
+
+    <!-- My css -->
+    <link rel="stylesheet" href="./css/dnDK.css" />
+
+    <!-- Firebase SDK -->
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+      import { getAuth, signInWithEmailAndPassword, signInWithPopup, signInWithRedirect, getRedirectResult, GoogleAuthProvider, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+
+      // TODO: Add SDKs for Firebase products that you want to use
+      // https://firebase.google.com/docs/web/setup#available-libraries
+
+      // Your web app's Firebase configuration
+      // 📝 HƯỚNG DẪN: Thay thế config này bằng config thực từ Firebase Console
+      const firebaseConfig = { 
+        apiKey : "AIzaSyCSRoMnDIMU-xcPvq0fl1W-UmZoQu8BRig" , 
+        authDomain : "san-pham-cuoi-khoa-jsi.firebaseapp.com" , 
+        projectId : "san-pham-cuoi-khoa-jsi" , 
+        storageBucket : "san-pham-cuoi-khoa-jsi.firebasestorage.app" , 
+        messagingSenderId : "218347340685" , 
+        appId : "1:218347340685:web:73540ba64ac575370cb3c4" , 
+        measurementId : "G-4PE678KHW4" 
+      };
+
+      // Initialize Firebase
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const googleProvider = new GoogleAuthProvider();
+
+      // Make Firebase Auth available globally
+      window.firebaseAuth = auth;
+      window.signInWithEmailAndPassword = signInWithEmailAndPassword;
+      window.signInWithPopup = signInWithPopup;
+      window.signInWithRedirect = signInWithRedirect;
+      window.getRedirectResult = getRedirectResult;
+      window.GoogleAuthProvider = GoogleAuthProvider;
+      window.googleProvider = googleProvider;
+      window.onAuthStateChanged = onAuthStateChanged;
+      window.signOut = signOut;
+    </script>
+  </head>
+
+  <body>
+    <div class="auth-container">
+      <div class="box rounded-md">
+        <div class="logo text-center">
+          <img src="./img/logo.png" alt="logo" class="logo" />
+        </div>
+
+        <h4 class="text-center py-3 text-primary">Đăng nhập</h4>
+
+        <form action="" id="login-form">
+          <div class="form-group d-flex align-items-center rounded-sm mb-4">
+            <span class="icon"><i class="fa-solid fa-envelope"></i></span>
+            <input
+              type="email"
+              class="form-control inp-email"
+              name="email"
+              placeholder="Email"
+            />
+          </div>
+
+          <div class="form-group d-flex align-items-center rounded-sm mb-4">
+            <span class="icon"><i class="fa-solid fa-lock"></i></span>
+            <input
+              type="password"
+              class="form-control inp-pwd"
+              name="password"
+              placeholder="Password"
+            />
+          </div>
+
+          <div class="">
+            <button type="submit" class="form-control btn btn-primary">
+              Đăng nhập
+            </button>
+            
+            <!-- Divider -->
+            <div class="text-center my-3">
+              <span class="text-muted">hoặc</span>
+            </div>
+            
+            <!-- Google Sign In Button -->
+            <button type="button" id="google-signin-btn" class="form-control btn btn-outline-danger d-flex align-items-center justify-content-center">
+              <i class="fab fa-google me-2"></i>
+              Đăng nhập bằng Google
+            </button>
+            
+            <p class="text-center mt-4">
+              <span>Chưa có tài khoản?</span>
+              <a href="./register.html" class="ms-1">Đăng ký</a>
+            </p>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+
+  <script src="./script/login.js"></script>
+</html>

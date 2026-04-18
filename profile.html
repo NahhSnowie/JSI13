@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Profile cá nhân</title>
+    <link rel="stylesheet" href="./css/style.css" />
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.1.3/css/bootstrap.min.css" />
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="./css/index.css" />
+    <style>
+      body { background: linear-gradient(135deg, #4b6cb7 0%, #182848 100%); color: #333; }
+      .profile-page { min-height: 100vh; padding: 60px 0; }
+      .profile-card { border-radius: 18px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.2); }
+      .profile-top { background: white; display: flex; flex-wrap: wrap; }
+      .profile-left { background: #f2f5f9; flex: 1 1 380px; padding: 40px; text-align: center; }
+      .profile-left .avatar-frame { margin: 0 auto 20px; width: 220px; height: 220px; border-radius: 50%; background: #e9ecf2; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+      .profile-left #avatar-preview { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .profile-left h2 { margin-top: 10px; margin-bottom: 4px; font-size: 1.8rem; }
+      .profile-left .sub-title { margin: 0; opacity: 0.75; }
+      .profile-right { flex: 1 1 460px; background: #fff; padding: 40px; }
+      .profile-right h5 { margin-bottom: 16px; font-weight: 700; }
+      .info-list { list-style: none; padding: 0; margin: 0; }
+      .info-list li { margin-bottom: 10px; display: flex; align-items: center; font-size: 0.95rem; }
+      .info-list li i { width: 24px; color: #4b6cb7; margin-right: 10px; }
+      .project-section { background: #fff; padding: 24px 40px 40px; }
+      .project-section img { width: 100%; max-height: 280px; object-fit: cover; border-radius: 12px; }
+      .btn { border-radius: 26px; }
+      @media (max-width: 991px) { .profile-top { flex-direction: column; } }
+    </style>
+
+    <script type="module">
+      import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+      import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+      import { getFirestore, doc, getDoc, setDoc, updateDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+      import { getStorage, ref, uploadBytes, getDownloadURL } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-storage.js";
+
+      const firebaseConfig = { 
+        apiKey : "AIzaSyCSRoMnDIMU-xcPvq0fl1W-UmZoQu8BRig" , 
+        authDomain : "san-pham-cuoi-khoa-jsi.firebaseapp.com" , 
+        projectId : "san-pham-cuoi-khoa-jsi" , 
+        storageBucket : "san-pham-cuoi-khoa-jsi.firebasestorage.app" , 
+        messagingSenderId : "218347340685" , 
+        appId : "1:218347340685:web:73540ba64ac575370cb3c4" , 
+        measurementId : "G-4PE678KHW4" 
+      };
+
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const db = getFirestore(app);
+      const storage = getStorage(app);
+
+      window.firebaseAuth = auth;
+      window.onAuthStateChanged = onAuthStateChanged;
+      window.signOut = signOut;
+      window.db = db;
+      window.storage = storage;
+      window.firestoreDoc = doc;
+      window.firestoreGetDoc = getDoc;
+      window.firestoreSetDoc = setDoc;
+      window.firestoreUpdateDoc = updateDoc;
+      window.storageRef = ref;
+      window.storageUploadBytes = uploadBytes;
+      window.storageGetDownloadURL = getDownloadURL;
+    </script>
+  </head>
+  <body>
+    <section class="profile-page">
+      <div class="container">
+        <div class="profile-card mx-auto">
+          <div class="profile-top">
+            <div class="profile-left">
+              <div class="avatar-frame">
+                <img id="avatar-preview" src="" alt="Avatar preview" style="display:block; width:100%; height:100%; object-fit:cover;" />
+              </div>
+              <h2 id="username-display">Tên người dùng</h2>
+              <p class="sub-title" id="role-display">Khách hàng</p>
+              <p class="text-muted" id="bio-display">Mô tả ngắn của bạn sẽ hiển thị ở đây.</p>
+              <div class="my-3">
+                <input type="file" id="avatar-input" class="form-control-file" accept="image/*" />
+              </div>
+            </div>
+            <div class="profile-right">
+              <h5>Thông tin cá nhân</h5>
+              <ul class="info-list">
+                <li><i class="fas fa-envelope"></i><span id="email">email@example.com</span></li>
+                <li><i class="fas fa-phone"></i><span id="phone-display"></span></li>
+                <li><i class="fas fa-user"></i><span id="username-text">username</span></li>
+              </ul>
+              <div class="mt-4">
+                <a href="./index.html" class="btn btn-outline-primary">Về trang chủ</a>
+                <button type="button" id="edit-details-btn" class="btn btn-primary ml-2">Chỉnh sửa</button>
+                <button type="button" id="signout-btn" class="btn btn-outline-secondary ml-2">Đăng xuất</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="container pb-5" id="profile-form-container" style="display:none;">
+      <div class="card mx-auto shadow" style="max-width: 720px;">
+        <div class="card-header bg-white">
+          <h4 class="mb-0">Chỉnh sửa thông tin</h4>
+        </div>
+        <div class="card-body">
+          <div id="status-message" class="mb-3 text-success"></div>
+          <form id="profile-form">
+            <div class="form-group">
+              <label for="email">Email (không đổi được)</label>
+              <input type="email" id="email-input" class="form-control" readonly />
+            </div>
+            <div class="form-row">
+              <div class="form-group col-md-6">
+                <label for="username">Username</label>
+                <input type="text" id="username-input" class="form-control" placeholder="Nhập username" required />
+              </div>
+              <div class="form-group col-md-6">
+                <label for="phone">Số điện thoại</label>
+                <input type="tel" id="phone-input" class="form-control" placeholder="0912345678" />
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="bio">Mô tả ngắn</label>
+              <textarea id="bio-input" class="form-control" rows="3" placeholder="Bạn là ai?"></textarea>
+            </div>
+            <button type="submit" class="btn btn-success">Lưu thông tin</button>
+            <button type="button" id="cancel-edit-btn" class="btn btn-secondary ml-2">Hủy</button>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <script src="./script/profile.js"></script>
+  </body>
+</html>
